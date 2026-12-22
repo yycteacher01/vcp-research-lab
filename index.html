@@ -11,3 +11,7 @@ auth.addEventListener('submit',async e=>{
  catch(error){err.textContent='無法開啟工作台，請確認正在使用 HTTPS 並重試。';}finally{btn.disabled=false;}
 });
 </script></body></html>
+
+<script>
+(()=>{const lock=document.getElementById('lock'),layout=document.querySelector('.layout');const portal=document.createElement('section');portal.hidden=true;portal.style.cssText='position:fixed;inset:0;z-index:100;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#183d3d,#0c131e 65%)';portal.innerHTML='<div class="panel" style="width:min(460px,100%);padding:30px"><h1>VCP <span style="color:#52d5a3">LAB</span></h1><p class="muted">私人股票研究工作台 · 雲端同步</p><a href="https://vcp-research-lab-261222.happymaths01.chatgpt.site/" style="display:block;background:#43b68c;color:#062a24;font-weight:700;text-align:center;padding:14px;border-radius:8px;text-decoration:none">開啟雲端同步版</a><p class="small">以同一 ChatGPT 帳戶登入，電腦及手機共用報告。</p><hr style="border:0;border-top:1px solid #26364a;margin:24px 0"><button id="legacyLocal" style="width:100%">舊本機版（遷移報告）</button><p class="small">舊版報告管理 → 下載 JSON 備份 → 雲端版匯入。只需操作一次。</p></div>';document.body.append(portal);document.querySelector('#lockForm p.small').textContent='解鎖後可開啟私人雲端同步版，或使用舊本機版遷移報告。雲端資料另受 ChatGPT 帳戶登入保護。';new MutationObserver(()=>{if(lock.hidden){portal.hidden=false;portal.style.display='grid'}}).observe(lock,{attributes:true,attributeFilter:['hidden']});document.getElementById('legacyLocal').onclick=()=>{portal.hidden=true;portal.style.display='none';layout.style.display=''};})();
+</script>
