@@ -1,7 +1,7 @@
 import {parseReport} from './parser.mjs';
 import {dynamicPage,mountDynamic} from './dynamic.mjs';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=(n,d=2)=>n==null||!Number.isFinite(+n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),money=(n,s)=>n==null?'—':(s?.ticker==='941'?'HK$':'$')+fmt(n),pct=n=>n==null?'—':(n>0?'+':'')+fmt(n,2)+'%',risk=s=>s.invalid==null?null:(s.close-s.invalid)/s.close*100,dist=s=>(s.pivot/s.close-1)*100,valid=s=>!s.stale, confirmed=s=>valid(s)&&s.ticker!=='941'&&s.stage===2&&s.cls==='已突破'&&s.close>=s.pivot&&s.volume>=1.4;
-let reports=[],activeDate,tab='overview',search='',stage='',status='',scope='all',score=0,maxRisk='',onlyTT=false,sort='score',asc=false,watch=new Set(JSON.parse(localStorage.getItem('vcp-watch')||'[]')),msg='';
+let reports=[],activeDate,tab=location.hash==='#dynamic'?'dynamic':'overview',search='',stage='',status='',scope='all',score=0,maxRisk='',onlyTT=false,sort='score',asc=false,watch=new Set(JSON.parse(localStorage.getItem('vcp-watch')||'[]')),msg='';
 const titles={overview:'大市總覽',stocks:'股票篩選',signals:'突破訊號追蹤',dynamic:'動態強弱圖',reports:'報告管理'};
 const db=await new Promise((res,rej)=>{let q=indexedDB.open('vcp-lab-1',1);q.onupgradeneeded=()=>q.result.createObjectStore('reports',{keyPath:'date'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const dbGet=()=>new Promise((res,rej)=>{let q=db.transaction('reports').objectStore('reports').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
